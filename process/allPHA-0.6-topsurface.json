@@ -1,0 +1,8 @@
+{
+    "type": "process",
+    "name": "allPHA 0.6 - top surface fix",
+    "inherits": "fdm_process_flashforge_0.30",
+    "from": "User",
+    "instantiation": "true",
+    "top_surface_line_width": "0.45"
+}
