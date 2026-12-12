@@ -1,39 +1,66 @@
-# AD5M Pro — OrcaSlicer profiles
+# AD5M Pro - OrcaSlicer profiles
 
 Single source of truth for the FlashForge Adventurer 5M Pro profiles used with
-colorFabb allPHA on the 0.6 mm nozzle. Read by `slice.py` in the agent sandbox and
-imported by hand into OrcaSlicer on the laptop, so both slice from identical bytes.
+colorFabb allPHA. Read by `slice.py` in the agent sandbox and imported by hand into
+OrcaSlicer on the laptop, so both slice from identical bytes.
 
 ## Files
 
 | File | Type | What it is |
 |---|---|---|
 | `process/allPHA-0.6-topsurface.json` | process | Stock 0.6 process **plus one change** |
-| `filament/colorFabb-allPHA.json` | filament | Full profile — allPHA is not a stock filament |
-| `reference/flat_*.json` | reference | Fully-resolved copies that `slice.py` actually feeds Orca |
+| `filament/colorFabb-allPHA.json` | filament | Full profile - allPHA is not a stock filament |
+| `reference/flat_machine_*_startprint.json` | reference | Machine profiles **with the Z-Mod start block** |
+| `reference/flat_process_*.json` | reference | Fully-resolved process copies that `slice.py` feeds Orca |
+| `reference/flat_filament_allpha.json` | reference | Fully-resolved filament copy |
+| `printer/user.cfg` | printer | Goes on the printer at `/opt/config/mod_data/user.cfg` |
 
-## The one change
+## The top-surface change (0.6)
 
 `top_surface_line_width: 0.62 -> 0.45`.
 
 At 0.45 mm the slicer commands a bead narrower than the 0.6 mm orifice, so the
 plastic emerges wider than its own line spacing and welds to its neighbour. At
 0.62 mm (== orifice) the beads only just touch, and any flow variation shows as
-gaps — worst where infill meets wall, and at corners. Same mechanism that made a
+gaps - worst where infill meets wall, and at corners. Same mechanism that made a
 0.4-sliced part look clean through a 0.6 nozzle.
+
+## Machine profiles must be the `_startprint` ones
+
+`flat_machine_025.json`, `flat_machine.json` and `flat_machine_06.json` are the
+**plain** profiles and carry no `START_PRINT`. Slicing with one produces a file with
+no Z-Mod start at all - no homing, no bed mesh, no levelling. The `_startprint` twins
+differ **only** in `machine_start_gcode`, and every one of them carries, in order:
+
+    START_PRINT EXTRUDER_TEMP=... BED_TEMP=...
+    SET_NOZZLE_PA NOZZLE=<n>          <- must come AFTER START_PRINT, see below
+
+## Per-nozzle pressure advance
+
+Klipper holds ONE `pressure_advance` per extruder and does not know which nozzle is
+fitted, so `[extruder]` keeps the stock 0.4 value forever. `printer/user.cfg` carries a
+per-nozzle table behind `SET_NOZZLE_PA`. It lives in `user.cfg` because that file is
+`[include]`d last by `printer.cfg` and is the one file a Z-Mod update will not
+regenerate. The call sits in the machine profile's start gcode because Z-Mod's
+`_RESET_SPEED` re-asserts the config value on every print start and would otherwise
+wipe it.
+
+**The table ships with 0.035 in every slot** - the machine's existing number - so the
+mechanism changes nothing until a per-nozzle tower measures a real value. Do not put a
+guessed number in it.
 
 ## Import on the laptop
 
 1. OrcaSlicer -> **File -> Import -> Import Configs** (or drop the file in).
-2. Select `process/allPHA-0.6-topsurface.json` and `filament/colorFabb-allPHA.json`.
-3. They appear as user presets: *allPHA 0.6 - top surface fix* and
-   *colorFabb allPHA @AD5M Pro*.
-4. Pick the process preset with the **FlashForge Adventurer 5M Pro 0.6 Nozzle** machine.
+2. Select the process and filament presets.
+3. Pick the process preset with the matching **FlashForge Adventurer 5M Pro <n> Nozzle**
+   machine.
 
 ## Known open items
 
 - **Bed type is `Cool Plate`** in the process chain. The AD5M Pro ships a textured
   PEI plate; 35 C works and is proven, but the setting is arguably wrong. Flagged,
-  not changed — changing it is a separate single-variable test.
+  not changed - changing it is a separate single-variable test.
 - **Ironing** (`ironing_type: top`) is not in the preset. It masks the top-surface
   tweak's effect, so it is kept out of the baseline and added only for display pieces.
+- **No pressure-advance tower has been run**, so every nozzle still uses 0.035.
