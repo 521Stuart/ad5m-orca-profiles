@@ -14,6 +14,7 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `reference/flat_process_*.json` | reference | Fully-resolved process copies that `slice.py` feeds Orca |
 | `reference/flat_filament_allpha.json` | reference | Fully-resolved filament copy |
 | `printer/user.cfg` | printer | Goes on the printer at `/opt/config/mod_data/user.cfg` |
+| `tools/slice.py`, `tools/send.py` | tools | The sandbox's slicer wrapper and uploader, banked here so a rebuild cannot lose them |
 
 ## The top-surface change (0.6)
 
