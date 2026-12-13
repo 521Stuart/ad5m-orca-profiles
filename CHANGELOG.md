@@ -7,6 +7,10 @@
   zero threshold "slow down for small radius" never fired - corners ran at full speed.
 - Result: benchy visibly better (operator-verified 13 Dec). Costs ~37 min on a benchy
   (1h54m -> 2h31m). Attribute separately: revert one key to isolate which did the work.
+- Also replaced `reference/flat_process_025.json` with the working profile: `slice.py`'s nozzle
+  registry loads that file for 0.25, and it still carried the old fast defaults
+  (`outer_wall_speed 60`, `initial_layer_speed 35`), so any slice without `--process` silently
+  missed these settings.
 
 
 ## Unreleased
