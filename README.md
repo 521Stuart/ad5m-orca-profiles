@@ -56,6 +56,10 @@ guessed number in it.
 3. Pick the process preset with the matching **FlashForge Adventurer 5M Pro <n> Nozzle**
    machine.
 
+The 0.25 PHA process preset is named **`allPHA 0.25 @AD5M Pro`** and is `from: User`, so it
+imports as a Custom preset and cannot collide with the stock FlashForge process of the same
+settings. A flattened copy keeps the vendor's own name; the importable one does not.
+
 ## Known open items
 
 - **Bed type is `Cool Plate`** in the process chain. The AD5M Pro ships a textured
