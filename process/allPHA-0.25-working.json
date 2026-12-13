@@ -67,9 +67,7 @@
  "prime_tower_width": "60",
  "xy_hole_compensation": "0",
  "xy_contour_compensation": "0",
- "compatible_printers": [
-  "Flashforge Adventurer 5M Pro 0.25 Nozzle"
- ],
+ "compatible_printers": [],
  "max_travel_detour_distance": "0",
  "bottom_surface_pattern": "monotonic",
  "bottom_shell_layers": "4",
@@ -117,7 +115,6 @@
  "gcode_label_objects": "0",
  "slow_down_layers": "1",
  "wipe_speed": "80%",
- "setting_id": "xqllVCHqbCZyN7aS",
  "exclude_object_tolerance": "0.2",
  "post_process": "",
  "tree_support_tip_diameter": "1.2",
