@@ -56,6 +56,12 @@ guessed number in it.
 3. Pick the process preset with the matching **FlashForge Adventurer 5M Pro <n> Nozzle**
    machine.
 
+A user preset must be a **diff that inherits an existing system preset** - OrcaSlicer refuses a
+standalone file with `inherits` blank/absent, silently reporting "0 configs imported". The 0.25
+PHA preset therefore inherits `0.10mm Standard @Flashforge AD5M Pro 0.25 Nozzle`, which only
+exists once the **Flashforge Adventurer 5M Pro 0.25 Nozzle** machine is installed. Add that
+machine first. The fully-resolved copy for `slice.py` stays in `reference/`.
+
 The 0.25 PHA process preset is named **`allPHA 0.25 @AD5M Pro`** and is `from: User`, so it
 imports as a Custom preset and cannot collide with the stock FlashForge process of the same
 settings. A flattened copy keeps the vendor's own name; the importable one does not.
