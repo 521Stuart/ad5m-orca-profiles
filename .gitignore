@@ -1,0 +1,4 @@
+# Agent scratch: backup copies taken while editing presets must not be banked.
+*.pre-*
+*.bak
+*.orig
