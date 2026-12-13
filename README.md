@@ -49,6 +49,19 @@ wipe it.
 mechanism changes nothing until a per-nozzle tower measures a real value. Do not put a
 guessed number in it.
 
+## Every preset must carry a `version`
+
+OrcaSlicer's importer (`PresetBundle::import_json_presets`) does this first:
+
+    boost::optional<Semver> version = Semver::parse(key_values["version"]);
+    if (!version) return false;
+
+A preset file with no `version` field - or one that is not a plain semver - is dropped **silently**,
+and the dialog blames the printer ("Make sure you have added the corresponding printer"), which
+sends you chasing the wrong thing. Every preset here carries `"version": "02.05.02.00"`. It also
+means `inherits`, if non-empty, must resolve to a preset that exists in the target install, or the
+file is skipped the same way.
+
 ## Import on the laptop
 
 1. OrcaSlicer -> **File -> Import -> Import Configs** (or drop the file in).
