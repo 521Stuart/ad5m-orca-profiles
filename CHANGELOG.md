@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-13 - machine and filament reference copies brought up to date
+
+These were live in the sandbox copies but never committed, so the repo was behind what `slice.py`
+actually feeds Orca - the exact byte-identity gap this repo exists to close.
+
+- `machine_start_gcode` (all three `_startprint` profiles) now forces the adaptive bed mesh with
+  `SET_GCODE_VARIABLE MACRO=_START_PRINT VARIABLE=zforce_kamp VALUE=True` and `FORCE_KAMP=1`, rather
+  than leaving it to the stock macro's own decision. Every part printed on 13 Dec carried this.
+- `machine_end_gcode` now calls the firmware's `END_PRINT`, so the printer parks the head and disables
+  the motors properly, instead of Orca's bare `G1 E-3 / G0 X50 Y50 / M104 S0` tail.
+- `flat_filament_allpha.json`: `close_fan_the_first_x_layers: 1` (part fan off for layer one) and
+  `additional_cooling_fan_speed: 0` (no auxiliary fan for PHA).
+
+
 ## 2026-12-13 (later) - 0.25 PHA: arcs off, the quality batch, and the bridge trio
 
 - `enable_arc_fitting`: left OFF. **This printer rejects arcs** - its own firmware carries the
