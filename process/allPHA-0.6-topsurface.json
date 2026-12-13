@@ -5,5 +5,6 @@
  "from": "User",
  "instantiation": "true",
  "top_surface_line_width": "0.45",
- "print_settings_id": "Dan's allPHA 0.6 top-surface fix"
+ "print_settings_id": "Dan's allPHA 0.6 top-surface fix",
+ "version": "02.05.02.00"
 }
