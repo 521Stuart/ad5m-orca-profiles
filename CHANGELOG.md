@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13 - 0.25 PHA: kill the bottom-centimetre wobble
+- `overhang_1_4_speed`: 0 -> 60. The 0-25% overhang band had NO slowdown, so the hull's mild
+  overhangs (most of the wobbly bottom centimetre) printed at the full 30 mm/s outer-wall speed.
+- `small_perimeter_threshold`: 0 -> 10 mm. `small_perimeter_speed` was already 50%, but with a
+  zero threshold "slow down for small radius" never fired - corners ran at full speed.
+- Result: benchy visibly better (operator-verified 13 Dec). Costs ~37 min on a benchy
+  (1h54m -> 2h31m). Attribute separately: revert one key to isolate which did the work.
+
+
 ## Unreleased
 
 ### Added - per-nozzle profiles and the Z-Mod start block
