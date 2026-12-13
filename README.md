@@ -75,7 +75,15 @@ PHA preset therefore inherits `0.10mm Standard @Flashforge AD5M Pro 0.25 Nozzle`
 exists once the **Flashforge Adventurer 5M Pro 0.25 Nozzle** machine is installed. Add that
 machine first. The fully-resolved copy for `slice.py` stays in `reference/`.
 
-The 0.25 PHA process preset is named **`allPHA 0.25 @AD5M Pro`** and is `from: User`, so it
+Preset names, as OrcaSlicer lists them (all Dan's, so they are easy to pick out of the dropdown):
+
+| File | Preset name |
+|---|---|
+| `process/allPHA-0.25-working.json` | `Dan's allPHA 0.25 @AD5M Pro` |
+| `process/allPHA-0.6-topsurface.json` | `Dan's allPHA 0.6 top-surface fix` |
+| `filament/colorFabb-allPHA.json` | `Dan's colorFabb allPHA @AD5M Pro` |
+
+The 0.25 PHA process preset is named **`Dan's allPHA 0.25 @AD5M Pro`** and is `from: User`, so it
 imports as a Custom preset and cannot collide with the stock FlashForge process of the same
 settings. A flattened copy keeps the vendor's own name; the importable one does not.
 

@@ -132,7 +132,7 @@
  "filament_retraction_speed": [
   "nil"
  ],
- "filament_settings_id": "colorFabb allPHA (cold bed)",
+ "filament_settings_id": "Dan's colorFabb allPHA @AD5M Pro",
  "filament_soluble": [
   "0"
  ],
@@ -169,7 +169,7 @@
  ],
  "inherits": "",
  "instantiation": "true",
- "name": "colorFabb allPHA @AD5M Pro",
+ "name": "Dan's colorFabb allPHA @AD5M Pro",
  "nozzle_temperature": [
   "195"
  ],

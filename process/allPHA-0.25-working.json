@@ -1,8 +1,8 @@
 {
  "from": "User",
  "type": "process",
- "name": "allPHA 0.25 @AD5M Pro",
- "print_settings_id": "allPHA 0.25 @AD5M Pro",
+ "name": "Dan's allPHA 0.25 @AD5M Pro",
+ "print_settings_id": "Dan's allPHA 0.25 @AD5M Pro",
  "inherits": "0.10mm Standard @Flashforge AD5M Pro 0.25 Nozzle",
  "instantiation": "true",
  "is_custom_defined": "0",
