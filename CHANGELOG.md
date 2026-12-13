@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13 - importable machine presets
+
+OrcaSlicer cannot import the `reference/flat_machine_*` dumps (they are system-marked and carry no
+`version`), and the stock FlashForge machine presets have no `START_PRINT` in their start gcode - so
+a part sliced on the laptop would print with no adaptive bed mesh and no per-nozzle pressure
+advance. `machine/AD5M-Pro-<n>-zmod.json` fixes that: a self-contained user preset (no `inherits`)
+carrying all 68 machine keys, the Z-Mod start block and `END_PRINT`. Verified by slicing with it.
+
+
 ## 2026-12-13 - machine and filament reference copies brought up to date
 
 These were live in the sandbox copies but never committed, so the repo was behind what `slice.py`

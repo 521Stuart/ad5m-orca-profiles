@@ -15,6 +15,7 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `reference/flat_filament_allpha.json` | reference | Fully-resolved filament copy |
 | `printer/user.cfg` | printer | Goes on the printer at `/opt/config/mod_data/user.cfg` |
 | `tools/slice.py`, `tools/send.py` | tools | The sandbox's slicer wrapper and uploader, banked here so a rebuild cannot lose them |
+| `machine/AD5M-Pro-<n>-zmod.json` | machine | **Importable** printer preset (Dan's) carrying the Z-Mod start block |
 
 ## The top-surface change (0.6)
 
@@ -49,6 +50,18 @@ wipe it.
 **The table ships with 0.035 in every slot** - the machine's existing number - so the
 mechanism changes nothing until a per-nozzle tower measures a real value. Do not put a
 guessed number in it.
+
+## The importable machine preset
+
+`machine/AD5M-Pro-<n>-zmod.json` is the printer half to import into OrcaSlicer alongside the process
+preset. It is deliberately **self-contained - no `inherits`** - because the stock FlashForge machine
+presets carry no `START_PRINT` at all, and a preset that inherits from one would also depend on that
+parent resolving in the target install. Carrying all 68 keys removes both problems. It holds the
+Z-Mod start block (`SET_GCODE_VARIABLE ... zforce_kamp`, `START_PRINT ... FORCE_KAMP=1`,
+`SET_NOZZLE_PA`) and `END_PRINT` for the end routine.
+
+Verified by slicing with it: the gate passes and the emitted gcode carries START_PRINT, FORCE_KAMP,
+SET_NOZZLE_PA and END_PRINT, with `nozzle_diameter`, `retraction_length` and `printable_area` intact.
 
 ## Every preset must carry a `version`
 
