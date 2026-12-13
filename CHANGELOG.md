@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-13 (later) - 0.25 PHA: arcs off, the quality batch, and the bridge trio
+
+- `enable_arc_fitting`: left OFF. **This printer rejects arcs** - its own firmware carries the
+  message "File {filename} contains arc commands (G2, G3). Disable them." An arcs file printed with
+  a periodic stall; check `grep -c '^G[23] '` on any gcode before blaming speeds for stalling.
+- Batch of switches turned on together (the fine detail and overhang levers that were sitting in the
+  off position): `wall_generator arachne`, `detect_thin_wall`, `elefant_foot_compensation 0.15` over
+  2 layers, `extra_perimeters_on_overhangs`, `slowdown_for_curled_perimeters`, `thick_bridges`,
+  `overhang_reverse`, `reduce_crossing_wall`, `small_area_infill_flow_compensation`,
+  `sparse_infill_smooth_factor 50%`, `staggered_inner_seams`, `precise_z_height`.
+- Bridges settled by coupon A/B (three 22-minute parts, not benchys): `bridge_speed 50 -> 80` is the
+  win - it lays the strand taut. Cutting `bridge_flow` to 0.9 and turning `thick_bridges` off was
+  wrong: it flattens the top face but opens the underside into separate strands. Final:
+  `bridge_speed 80`, `bridge_flow 1`, `thick_bridges 1`.
+- Known and NOT fixable from the slicer: the printer stalls for a fraction of a second occasionally
+  (host is a 2-core ARMv7 with 117 MB RAM). Measured overhead is ~3 % of print time whether or not
+  the camera is being polled, so it is host noise, not the toolpath - but it does ooze zits.
+
 ## 2026-12-13 - 0.25 PHA: kill the bottom-centimetre wobble
 - `overhang_1_4_speed`: 0 -> 60. The 0-25% overhang band had NO slowdown, so the hull's mild
   overhangs (most of the wobbly bottom centimetre) printed at the full 30 mm/s outer-wall speed.
