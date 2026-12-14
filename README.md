@@ -16,6 +16,7 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `printer/user.cfg` | printer | Goes on the printer at `/opt/config/mod_data/user.cfg` |
 | `tools/slice.py`, `tools/send.py` | tools | The sandbox's slicer wrapper and uploader, banked here so a rebuild cannot lose them |
 | `machine/AD5M-Pro-<n>-zmod.json` | machine | **Importable** printer preset (Dan's) carrying the Z-Mod start block |
+| `process/allPHA-0.25-large-parts.json`, `filament/colorFabb-allPHA-large-parts.json` | process+filament | **Dan's large-parts variant** for big flat footprints |
 
 ## The top-surface change (0.6)
 
@@ -50,6 +51,40 @@ wipe it.
 **The table ships with 0.035 in every slot** - the machine's existing number - so the
 mechanism changes nothing until a per-nozzle tower measures a real value. Do not put a
 guessed number in it.
+
+## Large flat parts, allPHA 0.25
+
+An imported part with a large flat footprint warped at one corner and lifted off the plate. The
+variant below is the fix; it exists because **the settings settled on a benchy defend against nothing
+on a large part**.
+
+- `brim_type: outer_only`, `brim_width: 6` - colorFabb's own guidance for allPHA is "cold bed +
+  3DLac + brim". A 6 mm brim is what mechanically holds the corners down.
+- `elefant_foot_compensation: 0.05` (was 0.15) - it shrinks the first two layers, which are exactly
+  the layers that need to grip.
+- `close_fan_the_first_x_layers: 2` (was 1) - the datasheet's "active cooling fan 100%, on the second
+  or third layer".
+- **The bed stays COLD at 35 C and the fan stays at 100%.** The datasheet is explicit: "Contrary to
+  most 3D printing materials, allPHA is best printed on a cold plate, so no active heating is
+  required. A heating plate will induce crystallization, which leads to warping of the bottom
+  layers." Do not raise the bed chasing adhesion, and do not cap the fan.
+- The chamber exhaust is left running at 70% for the same reason: this material wants heat out, not
+  trapped. It is not the cause of one-sided lift.
+- Adhesive: 3DLac, hairspray or diluted wood glue. An acetone/ASA slurry only welds at a bed around
+  100 C; at 35 C it dries to a brittle film and can behave as a release agent - acetone is also hard
+  on textured PEI.
+
+Source: colorFabb allPHA technical datasheet (`TDS_E ColorFabb allPHA.pdf`) and their support article
+"What other print settings are key to printing allPHA?" ("Cold bed advised + 3DLac + Brim", cooling
+fan 100%).
+
+Verified by slicing a 120x120x4 mm plate both ways: the large-parts gcode carries `brim_type
+outer_only`, `brim_width 6`, `elefant_foot_compensation 0.05`, `close_fan_the_first_x_layers 2`, a
+35 C bed, and layer 1 reaches 65.9 mm from the centre against 59.7 mm without - a real 6 mm brim.
+
+    python3 slice.py part.stl --nozzle 0.25 \
+        --process flat_process_025_largeparts.json \
+        --filament flat_filament_allpha_largeparts.json
 
 ## The importable machine preset
 

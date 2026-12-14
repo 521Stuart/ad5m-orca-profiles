@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-13 - large-parts variant for 0.25 allPHA
+
+A 6h54m part with a large flat footprint warped at one corner and came off the plate; the adhesive
+was an acetone/ASA slurry. The datasheet says the fix is adhesion and a COLD plate, so the variant
+adds a 6 mm brim, cuts elefant-foot compensation to 0.05 mm and holds the part fan back to layer 3.
+The bed stays at 35 C, the fan stays at 100%, and the chamber exhaust keeps running - all three
+deliberately, per colorFabb.
+
+Correction: advice given earlier in the session to raise the bed to 45 C and cap the fan at 50% was
+wrong for this material. A heated plate induces crystallisation, which is what warps the bottom
+layers - the exact failure being chased.
+
+
 ## 2026-12-13 - importable machine presets
 
 OrcaSlicer cannot import the `reference/flat_machine_*` dumps (they are system-marked and carry no

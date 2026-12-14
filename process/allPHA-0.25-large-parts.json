@@ -1,0 +1,13 @@
+{
+ "from": "User",
+ "type": "process",
+ "name": "Dan's allPHA 0.25 large parts @AD5M Pro",
+ "print_settings_id": "Dan's allPHA 0.25 large parts @AD5M Pro",
+ "inherits": "Dan's allPHA 0.25 @AD5M Pro",
+ "instantiation": "true",
+ "is_custom_defined": "0",
+ "version": "02.05.02.00",
+ "brim_type": "outer_only",
+ "brim_width": "6",
+ "elefant_foot_compensation": "0.05"
+}

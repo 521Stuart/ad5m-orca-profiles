@@ -1,0 +1,13 @@
+{
+ "from": "User",
+ "type": "filament",
+ "name": "Dan's colorFabb allPHA large parts @AD5M Pro",
+ "filament_settings_id": "Dan's colorFabb allPHA large parts @AD5M Pro",
+ "inherits": "Dan's colorFabb allPHA @AD5M Pro",
+ "instantiation": "true",
+ "is_custom_defined": "0",
+ "version": "02.05.02.00",
+ "close_fan_the_first_x_layers": [
+  "2"
+ ]
+}
