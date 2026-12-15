@@ -157,7 +157,6 @@
   "-110x110"
  ],
  "support_multi_bed_types": "1",
- "file_start_gcode": "; estimated printing time (normal mode) = {print_time_day}d {print_time_hour}h {print_time_minute}m {print_time_sec}s",
  "thumbnails": [
   "140x110"
  ],
