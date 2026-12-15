@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-15 - several photos of one part
+
+`tools/photoscan.py`: carve a printable solid from turntable photos (silhouette carving). Needs
+scikit-image for marching cubes, added to `/workspace/setup/install-tooling.sh` so a rebuild keeps it.
+
+Four bugs found by testing, all worth remembering:
+- `ndarray.ptp()` was removed in numpy 2 - use `np.ptp(arr)`.
+- Otsu overflowed int64 when squaring the between-class term, wrapping negative and turning every
+  threshold into garbage. The earlier single-photo tool looked as though it worked because the
+  background heuristic rescued the choice; cast to float64 before the square.
+- Marching cubes returns vertices in array-axis order (z, x, y), so the part came out lying on its
+  side; the axes are now permuted back.
+- The grid has to extend past the part in every direction, including underneath, or the surface is
+  left open where it meets the boundary - which is why the first meshes were not watertight.
+
+Verified against 24 synthetic views of a stepped cylinder: extents 43.6 x 43.4 x 29.8 mm against a
+true 44 x 44 x 30, radii exact, watertight, volume within 3.4 percent.
+
+
 ## 2026-12-15 - photo to part
 
 `tools/phototrace.py`: trace a photographed flat part into an STL. PIL + numpy + shapely + trimesh

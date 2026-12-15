@@ -16,6 +16,7 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `printer/user.cfg` | printer | Goes on the printer at `/opt/config/mod_data/user.cfg` |
 | `tools/slice.py`, `tools/send.py` | tools | The sandbox's slicer wrapper and uploader, banked here so a rebuild cannot lose them |
 | `tools/phototrace.py` | tools | Traces a photographed flat part into an STL (photo -> printable part) |
+| `tools/photoscan.py` | tools | Carves a solid from several turntable photos of one part |
 | `machine/AD5M-Pro-<n>-zmod.json` | machine | **Importable** printer preset (Dan's) carrying the Z-Mod start block |
 | `process/allPHA-0.25-large-parts.json`, `filament/colorFabb-allPHA-large-parts.json` | process+filament | **Dan's large-parts variant** for big flat footprints |
 
@@ -71,6 +72,24 @@ missing clip does not have to be drawn from scratch.
 Verified against a synthetic 118 x 60 mm bracket with a notch and two 8 mm holes
 (`tools/examples/`): traced 117.8 x 59.9 mm, both holes found, watertight, face area within 1% of
 the drawn geometry.
+
+## Several photos of one part
+
+`tools/photoscan.py` carves a solid from turntable photos: photograph the part on a turntable against
+a plain background, one shot per equal step, camera fixed, then:
+
+    python3 tools/photoscan.py shots/ --step 15 --height-mm 42 --out part.stl
+
+- 15 degrees a shot gives 24 views and covers 360. Scale comes from the real **height** in mm, which
+  does not change as the part turns, so it is the reliable dimension to measure.
+- It is silhouette carving, not photogrammetry: the result is the intersection of every view's
+  silhouette. Body shape, taper and steps come out right; bolt holes, recesses, undercuts and hollows
+  are filled solid and have to be added afterwards.
+- The hull is always at least as big as the part and bulges slightly between views. Check the extents
+  it prints against calipers before printing anything.
+- Verified against 24 synthetic views of a stepped cylinder (true 44 x 44 x 30 mm): carved
+  43.6 x 43.4 x 29.8 mm, flange and column radii exact at 22.0 and 15.0 mm, watertight, single body,
+  volume 3 percent under truth from the one-pixel mask erosion.
 
 ## Large flat parts, allPHA 0.25
 

@@ -48,8 +48,10 @@ def otsu(gray: np.ndarray) -> int:
     """
     hist, _ = np.histogram(gray, bins=256, range=(0, 255))
     total = gray.size
-    omega = np.cumsum(hist)
-    mu = np.cumsum(hist * np.arange(256))
+    # float64 from the start: (sum_hist * omega) squared overflows int64 and wraps negative,
+    # which silently turns every threshold into garbage.
+    omega = np.cumsum(hist).astype(np.float64)
+    mu = np.cumsum(hist * np.arange(256)).astype(np.float64)
     mu_t = mu[-1]
     with np.errstate(divide="ignore", invalid="ignore"):
         between = (mu_t * omega - mu) ** 2 / (omega * (total - omega))
