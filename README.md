@@ -15,6 +15,7 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `reference/flat_filament_allpha.json` | reference | Fully-resolved filament copy |
 | `printer/user.cfg` | printer | Goes on the printer at `/opt/config/mod_data/user.cfg` |
 | `tools/slice.py`, `tools/send.py` | tools | The sandbox's slicer wrapper and uploader, banked here so a rebuild cannot lose them |
+| `tools/phototrace.py` | tools | Traces a photographed flat part into an STL (photo -> printable part) |
 | `machine/AD5M-Pro-<n>-zmod.json` | machine | **Importable** printer preset (Dan's) carrying the Z-Mod start block |
 | `process/allPHA-0.25-large-parts.json`, `filament/colorFabb-allPHA-large-parts.json` | process+filament | **Dan's large-parts variant** for big flat footprints |
 
@@ -51,6 +52,25 @@ wipe it.
 **The table ships with 0.035 in every slot** - the machine's existing number - so the
 mechanism changes nothing until a per-nozzle tower measures a real value. Do not put a
 guessed number in it.
+
+## Photo to part
+
+`tools/phototrace.py` turns a photo of a flat part into a printable STL, so a broken bracket or a
+missing clip does not have to be drawn from scratch.
+
+    python3 tools/phototrace.py bracket.jpg --long-mm 118 --thickness 4
+
+- Shoot the part square-on, filling the frame, on a plain background of a very different colour.
+- Give one real dimension in mm (the longest side, measured with calipers) - that sets the scale.
+- It writes the STL, a `-preview.png` with the detected outline drawn over the photo, and prints the
+  measured size, the scale and the number of holes found. Always look at the preview before printing.
+- Holes that go straight through come out as holes; enclosed background regions become holes too.
+  Recesses, tapers and threads will not appear - treat the STL as the starting point for a measured
+  model, not a drawing.
+
+Verified against a synthetic 118 x 60 mm bracket with a notch and two 8 mm holes
+(`tools/examples/`): traced 117.8 x 59.9 mm, both holes found, watertight, face area within 1% of
+the drawn geometry.
 
 ## Large flat parts, allPHA 0.25
 

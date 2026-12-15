@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-15 - photo to part
+
+`tools/phototrace.py`: trace a photographed flat part into an STL. PIL + numpy + shapely + trimesh
+only, no OpenCV, because a rebuilt container tends to be missing it. Two bugs found by testing
+rather than by reading: Otsu picked a threshold just below the background (the between-class ratio
+blows up where one class is nearly empty), and the preview drew the outline on a resized copy of the
+whole frame, putting the line in the wrong place. Both fixed; verified against
+`tools/examples/bracket-photo.jpg`.
+
+
 ## 2026-12-13 - large-parts variant for 0.25 allPHA
 
 A 6h54m part with a large flat footprint warped at one corner and came off the plate; the adhesive
