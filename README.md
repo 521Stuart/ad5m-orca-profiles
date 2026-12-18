@@ -214,11 +214,12 @@ Values, and what carries each:
   slicer respects, not a quality setting.
 - **Dry the spool.** 3DJake ASA is hygroscopic; 75-85 C for 8-12 h before a long print.
 
-Known cosmetic artefact, not yet attributed: broad ripples on the **flat solid infill**
-of a thin coupon. The tower's vertical walls were clean, so it has not been seen on a
-wall. Suspects are over-extrusion (the flow ratio is still the untouched 1.0) and a thin
-sheet held at/above its softening point on a 100 C bed (ASA softens around 95-105 C).
-A 40 x 40 x 2 mm block is the discriminator.
+Thin coupons (0.5 mm) showed broad ripples on their flat solid infill; a 40 x 40 x 2 mm
+block's top face came out clean at identical settings. So the ripples are a **thin-sheet
+artefact, not over-extrusion**: a 0.5 mm sheet on a 100 C bed sits at or above ASA's
+softening point (~95-105 C) and the 245 C nozzle drags it into waves. `filament_flow_ratio`
+stays 1.0. Stiff parts and vertical walls are unaffected - the temperature tower's walls
+were clean throughout, which is the geometry the cylinder actually uses.
 
 ## Known open items
 
