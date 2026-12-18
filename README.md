@@ -19,6 +19,7 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `tools/photoscan.py` | tools | Carves a solid from several turntable photos of one part |
 | `machine/AD5M-Pro-<n>-zmod.json` | machine | **Importable** printer preset (Dan's) carrying the Z-Mod start block |
 | `process/allPHA-0.25-large-parts.json`, `filament/colorFabb-allPHA-large-parts.json` | process+filament | **Dan's large-parts variant** for big flat footprints |
+| `machine/AD5M-Pro-025-zmod.json`, `process/3DJake-ASA-0.25-largeparts.json`, `filament/3DJake-ASA-0.25.json` | machine+process+filament | **3DJake ASA on the 0.25 nozzle** - importable set, see below |
 
 ## The top-surface change (0.6)
 
@@ -174,6 +175,50 @@ Preset names, as OrcaSlicer lists them (all Dan's, so they are easy to pick out 
 The 0.25 PHA process preset is named **`Dan's allPHA 0.25 @AD5M Pro`** and is `from: User`, so it
 imports as a Custom preset and cannot collide with the stock FlashForge process of the same
 settings. A flattened copy keeps the vendor's own name; the importable one does not.
+
+## 3DJake ASA on the 0.25 nozzle (large parts)
+
+Three **importable** presets. Import all three - the process preset alone is not enough,
+because the stock FlashForge machine presets carry no `START_PRINT`, and a part sliced
+with one prints with no homing, no adaptive bed mesh and no pressure advance.
+
+    machine/AD5M-Pro-025-zmod.json           printer
+    process/3DJake-ASA-0.25-largeparts.json  process
+    filament/3DJake-ASA-0.25.json            filament
+
+Every `Dan's` preset carries `compatible_printers: []` so it appears whatever printer
+preset is selected; a preset naming a printer the user has not selected is silently
+hidden, with no error.
+
+Values, and what carries each:
+
+- **245 C nozzle.** Inside 3DJake's 210-250 range, below its 250 ceiling, and clear of
+  the 260 C runs that have killed two hotends on this machine. (3DJake ASA TDS v2.0.)
+- **Bed 100 C** on the smooth plate with the ASA/acetone slurry - the slurry only welds
+  near 100 C. All four plate fields are set to 100 because Orca has no bed type declared
+  for this machine and otherwise defaults to Cool Plate at 60 C.
+- **Exhaust 0, fan 0-20 %, off on layer 1.** ASA wants chamber warmth, not airflow.
+- **`first_layer_flow_ratio 0.97` with `set_other_flow_ratios 1`.** The first-layer
+  over-extrusion fix. The master switch is mandatory - without it Orca silently reverts
+  the ratio to 1, which is how the first attempt failed. It is a **process** setting,
+  not a filament one.
+- **No brim by default.** A 100 mm sharp-cornered square and a 100 mm disc both held flat
+  at a 100 C bed with no brim, so a cylinder (no corners) is easier still. A 6 mm brim at
+  a 0.15 mm object gap is staged - switch `brim_type` to `outer_only` if a first layer
+  ever lifts; that gap peels off by hand.
+- **`wall_loops 8`.** Set to wall thickness / 0.3 so a cylinder wall prints solid; 8
+  covers up to about 2.4 mm.
+- **`infill_wall_overlap 30 %`** (down from 50). The 50 % default over-packs solid infill
+  against the wall.
+- **Flow ceiling 2 mm3/s** is FlashForge's own 0.25 ASA figure - a speed limiter the
+  slicer respects, not a quality setting.
+- **Dry the spool.** 3DJake ASA is hygroscopic; 75-85 C for 8-12 h before a long print.
+
+Known cosmetic artefact, not yet attributed: broad ripples on the **flat solid infill**
+of a thin coupon. The tower's vertical walls were clean, so it has not been seen on a
+wall. Suspects are over-extrusion (the flow ratio is still the untouched 1.0) and a thin
+sheet held at/above its softening point on a 100 C bed (ASA softens around 95-105 C).
+A 40 x 40 x 2 mm block is the discriminator.
 
 ## Known open items
 
