@@ -41,7 +41,7 @@ NOZZLES = {
 
 MATERIALS = {
     "allpha": {"profile": "flat_filament_allpha_baseline.json", "type": "PHA"},
-    "asa":    {"profile": "flat_filament_asa.json",    "type": "ASA"},
+    "asa":    {"profile": "flat_filament_3djake_asa.json",    "type": "ASA"},
 }
 
 # Volumetric flow ceiling (mm3/s) per material per nozzle. allPHA figures come from colorFabb's
@@ -50,6 +50,12 @@ MATERIALS = {
 FLOW_CAPS = {
     "PHA": {"0.25": 2, "0.4": 4, "0.6": 6},
     "ASA": {"0.25": 2, "0.4": 8, "0.6": 14},
+}
+
+# Per-material process override: ASA has its own 0.25 process (hot bed, brim, ~no fan),
+# while the nozzle registry default (flat_process_025.json) is the cold-bed allPHA profile.
+MATERIAL_PROCESS = {
+    "asa": {"0.25": "flat_process_025_asa.json"},
 }
 
 
@@ -473,7 +479,8 @@ def main():
         return 2
     spec = NOZZLES[nozzle]
     machine = a.machine or str(WORK / spec["machine"])
-    process = process_for(a.process or str(WORK / spec["process"]), a.infill)
+    proc = a.process or str(WORK / MATERIAL_PROCESS.get(a.material, {}).get(nozzle, spec["process"]))
+    process = process_for(proc, a.infill)
     filament = a.filament or filament_for(nozzle, a.material)
     for label, val in (("machine", machine), ("process", process)):
         if not Path(val).exists():
