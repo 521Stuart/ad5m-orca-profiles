@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-18 - 3DJake ASA on the 0.25 nozzle
+
+Full ASA profile set for the 0.25 nozzle, banked as three importable presets:
+`machine/AD5M-Pro-025-zmod.json`, `process/3DJake-ASA-0.25-largeparts.json`,
+`filament/3DJake-ASA-0.25.json`. 245 C nozzle, 100 C bed, exhaust 0, fan <= 20 %.
+
+Worth remembering:
+- `first_layer_flow_ratio` is a **process** setting, not a filament one, and Orca silently
+  reverts it to 1 unless `set_other_flow_ratios` is also 1. `initial_layer_flow_ratio` is
+  not a key at all. Verified by slicing and comparing layer-1 extrusion: 0.90 gave 91.7 %
+  of baseline.
+- Broad ripples on the flat solid infill of a **thin** coupon are a thin-sheet effect, not
+  over-extrusion. A 0.5 mm sheet on a 100 C bed sits at ASA's softening point (~95-105 C)
+  and the nozzle drags it into waves; a 40 x 40 x 2 mm block at identical settings came out
+  clean. `filament_flow_ratio` stays 1.0.
+- No brim is needed: a 100 mm sharp-cornered square and a 100 mm disc both held flat at a
+  100 C bed with no brim.
+- A remotely-started print can be cancelled from the touchscreen (GuppyScreen); a job that
+  stops seconds in with "Shutdown due to webhooks request" may be the screen, not a fault.
+- On this build `print_stats` ends at **`standby`**, not `complete`. Use
+  `/server/history/list` to confirm what actually ran.
+
 ## 2026-12-15 - several photos of one part
 
 `tools/photoscan.py`: carve a printable solid from turntable photos (silhouette carving). Needs
