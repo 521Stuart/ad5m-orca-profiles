@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-20 - filament_shrink was inverted; there is no percentage hole compensation
+
+**Answer to "is there a proportional hole compensation?": no.** OrcaSlicer exposes exactly two XY
+compensations, `xy_hole_compensation` and `xy_contour_compensation`, and both are absolute **mm**.
+The only percentage compensations are `filament_shrink` (whole part, XY) and
+`filament_shrinkage_compensation_z` (whole part, Z). A percentage hole compensation has been
+requested upstream (OrcaSlicer issue #15252) and was implemented only in a fork, not in Orca.
+
+`filament_shrink` is the nearest proportional control but it scales the **entire part**, so it moves
+outside dimensions and hole positions too.
+
+**And ours was backwards.** `filament_shrink` is the **retained size** percentage - Orca scales the
+model by `100/value`. It was set to `100.5%`, i.e. "this material keeps 100.5% of its size", so Orca
+was scaling every part **down** 0.5%. ASA retains ~99.5% (TDS 0.5% shrink), so an 11.3 mm bore was
+being cut 0.06 mm *smaller* when it should be 0.06 mm larger. Measured on a 30x30 plate:
+
+| `filament_shrink` | outer wall dia | 11.00 bore |
+|---|---|---|
+| 99.5% | 42.28 | 11.29 |
+| 100% | 42.07 | 11.24 |
+| 100.5% | 41.86 | 11.18 |
+
+Fixed to `99.5%` in the new `filament/3DJake-ASA-0.25-v2.json`. v1 is left untouched so the
+validated baseline still imports cleanly.
+
 ## 2026-12-20 - hole compensation 0.05 -> 0.50 (measured bore)
 
 The Workbench handle was modelled with an **11.30 mm** bore and printed at **10.30 mm** - a

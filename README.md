@@ -20,6 +20,7 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `machine/AD5M-Pro-<n>-zmod.json` | machine | **Importable** printer preset (Dan's) carrying the Z-Mod start block |
 | `process/allPHA-0.25-large-parts.json`, `filament/colorFabb-allPHA-large-parts.json` | process+filament | **Dan's large-parts variant** for big flat footprints |
 | `machine/AD5M-Pro-025-zmod.json`, `process/3DJake-ASA-0.25-largeparts.json`, `filament/3DJake-ASA-0.25.json` | machine+process+filament | **3DJake ASA on the 0.25 nozzle** - importable set, see below |
+| `filament/3DJake-ASA-0.25-v2.json` | filament | **ASA v2 filament** - `filament_shrink` corrected 100.5% -> 99.5% (it was scaling every part *down* 0.5%); import with the v2 process |
 | `process/3DJake-ASA-0.25-largeparts-v2.json` | process | **ASA 0.25 v2** - 0.15 mm layers, elephant-foot and hole compensation, arc fitting, scarf seams. Every change measured - see CHANGELOG |
 
 ## ASA 0.25 v2 - what changed and why
