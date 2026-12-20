@@ -75,7 +75,7 @@
  "brim_object_gap": "0.15",
  "compatible_printers_condition": "",
  "draft_shield": "disabled",
- "enable_arc_fitting": "1",
+ "enable_arc_fitting": "0",
  "outer_wall_acceleration": "5000",
  "wall_infill_order": "inner wall/outer wall/infill",
  "initial_layer_acceleration": "1000",

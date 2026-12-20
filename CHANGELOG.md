@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-20 - arc fitting reverted to OFF: a regression, not an improvement
+
+The v2 entry below lists `enable_arc_fitting 0 -> 1` as verified. It was wrong. Orca says so in the
+key's own tooltip: *"For Klipper machines, this option is recommended to be disabled... This results in
+a reduction in surface quality as line segments are converted to arcs by the slicer and then back to
+line segments by the firmware."*
+
+The original claim read Klipper's `[gcode_arcs] resolution: 1.0` as a **deviation**. It is a segment
+**length**. Deviation is the sagitta, `r - sqrt(r*r - (L/2)*(L/2))`:
+
+| | deviation |
+|---|---|
+| slicer chords, arcs OFF (profile resolution 0.012) | 0.012 mm |
+| 11.3 mm bore (r 5.65) at Klipper's 1.0 mm segments | 0.022 mm - **1.8x worse** |
+| 4.0 mm hole (r 2.00) at Klipper's 1.0 mm segments | 0.064 mm - **5.3x worse** |
+
+Arcs make the path coarser than the chords they replace, worst on small features. A machine having
+`[gcode_arcs]` configured means it can **accept** arcs - never that they help.
+
+Reverted to 0, matching v1. Verified: the re-slice carries 0 G2/G3 moves. Recorded in the
+`orca-ad5m-slice-verification` skill so it is not "improved" again.
+
 ## 2026-12-20 - hole compensation back to 0: one global value cannot fit both holes
 
 Supersedes the 0.50 below. The pin hole measurement arrived: **11.30 bore printed 10.30** (-0.50 a
@@ -111,7 +133,7 @@ measuring the output gcode, two against published machine data.
 | `initial_layer_print_height` | 0.15 -> 0.20 | standard first layer, and it must be >= `layer_height` |
 | `elefant_foot_compensation` | 0.05 -> 0.15 | measured in the gcode: it is a **per-side radius** offset (0.15 of setting -> 0.15 of radius). 0.15 matches the validated allPHA value |
 | `xy_hole_compensation` | 0 -> 0.05 | measured: also a **radius** offset, so 0.05 grows a hole's **diameter** by 0.10 mm. A naive 0.1 would have opened the 11 mm bore by 0.2 mm |
-| `enable_arc_fitting` | 0 -> 1 | printer runs `[gcode_arcs]` with `resolution: 1.0` - that is a 1 mm **segment length**, so <=0.023 mm deviation on the 5.5 mm bore. Output carries 18,050 G2/G3 moves |
+| ~~`enable_arc_fitting` 0 -> 1~~ | **reverted, see top entry** - this was a regression, not an improvement |
 | `seam_slope_type` | none -> external | enum probed by slicing: `none` / `external` / `all` accepted; `contour` and `contour_and_hole` - the wiki's UI labels - are **rejected** |
 
 Deliberately NOT changed, with the reason:

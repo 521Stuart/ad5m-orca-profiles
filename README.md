@@ -29,7 +29,9 @@ Import the v2 process alongside the existing machine and filament presets. Over 
 
 `layer_height 0.10 -> 0.15`, `initial_layer_print_height 0.15 -> 0.20`,
 `elefant_foot_compensation 0.05 -> 0.15`, `xy_hole_compensation 0 -> 0.5`,
-`enable_arc_fitting 0 -> 1`, `seam_slope_type none -> external`.
+`seam_slope_type none -> external`. (`enable_arc_fitting` is **left off** - Orca recommends
+  disabling it on Klipper;
+  see the changelog.)
 
 Two things to know when tuning these:
 
