@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-20 - hole compensation 0.05 -> 0.50 (measured bore)
+
+The Workbench handle was modelled with an **11.30 mm** bore and printed at **10.30 mm** - a
+1.00 mm deficit. `xy_hole_compensation` is a **radius** offset (re-measured in the slicer, arcs
+off so no point is missing):
+
+| Setting | 11.30 bore cuts at | 4.00 pin hole cuts at |
+|---|---|---|
+| 0.00 | dia 11.49 | dia 4.07 |
+| 0.50 | dia 12.48 | dia 5.09 |
+
+1:1 on the radius, so **+0.50 buys +1.00 mm of diameter**. Set to `0.5` in the v2 process.
+
+Two things this does NOT mean:
+
+- **It is global.** Every hole gains 1.00 mm, including the 4.00 mm pin hole (-> 5.09).
+- **1.00 mm is not shrinkage.** ASA shrinks ~0.5 % - 0.06 mm on this bore - and the slicer only
+  cuts 0.07 mm under nominal. So ~0.9 mm is lost between slicer and part. If the pin hole printed
+  near-size rather than 1 mm small, prefer fixing the bore in CAD (model 11.30 as 12.30) and leave
+  compensation at 0, so only the hole that needs it moves.
+
 ## 2026-12-20 - camera armed for the whole job (the nibs were us)
 
 Root cause of the repeated nibs on the Workbench handle: the FF5 print watchdog (cron, every
