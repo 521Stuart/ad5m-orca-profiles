@@ -20,6 +20,26 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `machine/AD5M-Pro-<n>-zmod.json` | machine | **Importable** printer preset (Dan's) carrying the Z-Mod start block |
 | `process/allPHA-0.25-large-parts.json`, `filament/colorFabb-allPHA-large-parts.json` | process+filament | **Dan's large-parts variant** for big flat footprints |
 | `machine/AD5M-Pro-025-zmod.json`, `process/3DJake-ASA-0.25-largeparts.json`, `filament/3DJake-ASA-0.25.json` | machine+process+filament | **3DJake ASA on the 0.25 nozzle** - importable set, see below |
+| `process/3DJake-ASA-0.25-largeparts-v2.json` | process | **ASA 0.25 v2** - 0.15 mm layers, elephant-foot and hole compensation, arc fitting, scarf seams. Every change measured - see CHANGELOG |
+
+## ASA 0.25 v2 - what changed and why
+
+Import the v2 process alongside the existing machine and filament presets. Over v1:
+
+`layer_height 0.10 -> 0.15`, `initial_layer_print_height 0.15 -> 0.20`,
+`elefant_foot_compensation 0.05 -> 0.15`, `xy_hole_compensation 0 -> 0.05`,
+`enable_arc_fitting 0 -> 1`, `seam_slope_type none -> external`.
+
+Two things to know when tuning these:
+
+- **Both compensations are per-side radius offsets, not diameters.** Setting
+  `xy_hole_compensation 0.05` grows a hole's *diameter* by 0.10 mm. Measured by
+  slicing the same bore at 0 / 0.05 / 0.10 and reading the inner-wall toolpath radius
+  (5.60 / 5.65 / 5.70 mm).
+- **The scarf enum is not what the wiki says.** The Orca wiki labels the options
+  *Contour* and *Contour and hole*; the values Orca actually accepts are
+  `none`, `external` and `all`. `contour` is silently rejected and resolves back to
+  `none`.
 
 ## The top-surface change (0.6)
 

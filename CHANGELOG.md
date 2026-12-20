@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-19 - ASA 0.25 v2 (verified changes only)
+
+`process/3DJake-ASA-0.25-largeparts-v2.json` + `reference/flat_process_025_asa_v2.json`.
+Six changes over v1. Each one was checked before it was written - four by slicing and
+measuring the output gcode, two against published machine data.
+
+| Change | v1 -> v2 | How it was verified |
+|---|---|---|
+| `layer_height` | 0.10 -> 0.15 | 0.25 nozzle practical max is 0.20. Sliced the same part both ways: 499 -> 333 layers, 5h45m -> 3h58m |
+| `initial_layer_print_height` | 0.15 -> 0.20 | standard first layer, and it must be >= `layer_height` |
+| `elefant_foot_compensation` | 0.05 -> 0.15 | measured in the gcode: it is a **per-side radius** offset (0.15 of setting -> 0.15 of radius). 0.15 matches the validated allPHA value |
+| `xy_hole_compensation` | 0 -> 0.05 | measured: also a **radius** offset, so 0.05 grows a hole's **diameter** by 0.10 mm. A naive 0.1 would have opened the 11 mm bore by 0.2 mm |
+| `enable_arc_fitting` | 0 -> 1 | printer runs `[gcode_arcs]` with `resolution: 1.0` - that is a 1 mm **segment length**, so <=0.023 mm deviation on the 5.5 mm bore. Output carries 18,050 G2/G3 moves |
+| `seam_slope_type` | none -> external | enum probed by slicing: `none` / `external` / `all` accepted; `contour` and `contour_and_hole` - the wiki's UI labels - are **rejected** |
+
+Deliberately NOT changed, with the reason:
+
+- `filament_max_volumetric_speed` stays **2**. FlashForge's published 32 mm3/s is the **0.4 nozzle**
+  figure. Independent data puts a 0.25 nozzle at 2-4 mm3/s and FlashForge's own 0.25 ASA number is 2,
+  so v1 was already at the manufacturer's ceiling. Raising it needs a printed flow test, not a guess.
+- `fan_max_speed` stays **20 %**. More cooling on ASA trades away layer strength and warp resistance.
+- `pressure_advance` stays **0.05**. This is not a conflict with the printer's `SET_NOZZLE_PA` macro
+  (0.035): the filament start gcode emits `SET_PRESSURE_ADVANCE ADVANCE=0.05` *after* it, so 0.05 is
+  what actually runs.
+
 ## 2026-12-18 - 3DJake ASA on the 0.25 nozzle
 
 Full ASA profile set for the 0.25 nozzle, banked as three importable presets:
