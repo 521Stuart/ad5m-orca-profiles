@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-20 - hole compensation back to 0: one global value cannot fit both holes
+
+Supersedes the 0.50 below. The pin hole measurement arrived: **11.30 bore printed 10.30** (-0.50 a
+side) and **4.00 pin hole printed 3.75** (-0.125 a side). `xy_hole_compensation` is a fixed *radius*
+offset, so it applies the same correction to every hole - and these two need different ones:
+
+| `xy_hole_compensation` | 11.30 bore prints | 4.00 pin hole prints |
+|---|---|---|
+| 0 | 10.30 | 3.75 |
+| 0.125 | 10.55 | **4.00** |
+| 0.5 | **11.30** | 4.75 |
+
+- **0.5** fixes the bore and over-opens the pin hole by 0.75 mm. A 4 mm roll pin wants a light
+  press, so that is the worse error of the two.
+- **0.125** is the honest machine-calibration value, but the bore loses **4x** more per side than
+  the pin hole at only 2.8x the diameter, so the bore's extra loss is **geometry, not calibration**.
+  A global number would be wrong for every other hole on every other part.
+
+Reverted to **0**. Fix the bore in CAD instead: model it at **12.30** mm so it prints at ~11.30. Leave
+the pin hole - 3.75 mm is a good hole for a 4 mm roll pin.
+
+Prime suspect for the bore's excess: `wall_loops: 8` in a 4.2 mm wall - (19.65 - 11.30) / 2 - where the
+perimeters facing the bore and those facing the outside collide and push material inward. Worth a
+coupon at 4 and 6 loops to confirm.
+
 ## 2026-12-20 - filament_shrink was inverted; there is no percentage hole compensation
 
 **Answer to "is there a proportional hole compensation?": no.** OrcaSlicer exposes exactly two XY
