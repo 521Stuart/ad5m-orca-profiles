@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-20 - v3: the base was configured against grip, and it lifted
+
+A large part lifted during the first ~11 min with the v2 set. Three v2 changes work against holding a
+warp-prone part down, all of them on the first two layers:
+
+| v2 | v3 | why |
+|---|---|---|
+| `brim_type no_brim` | `outer_only`, 6 mm | no edge grip at all; v2's own note staged exactly this fix "if a first layer ever lifts" |
+| `elefant_foot_compensation 0.15` / 2 layers | `0.05` | it shrinks the base inward 0.15 mm a side - it narrows the contact patch that has to hold the part |
+| `first_layer_flow_ratio 0.97` | `1.0` | the first layer was 3 % under-extruded, so it bonds to the plate worse |
+
+Verified by slicing a 60 mm plate: layer 1 comes out 71.66 mm across - a full 6 mm brim - and layer 2
+60.00 mm. `close_fan_the_first_x_layers` was dropped from the file: asking for 2 resolves to 1 no matter
+what the process says, so the file should not claim otherwise.
+
+The allPHA large-parts profile already carries `elefant_foot_compensation 0.05` for exactly this
+reason. v2 raised it for ASA, which was the wrong direction.
+
+## 2026-12-20 - arc fitting reverted to OFF: a regression, not an improvement
+
 ## 2026-12-20 - arc fitting reverted to OFF: a regression, not an improvement
 
 The v2 entry below lists `enable_arc_fitting 0 -> 1` as verified. It was wrong. Orca says so in the
