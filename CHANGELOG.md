@@ -18,8 +18,14 @@ offset, so it applies the same correction to every hole - and these two need dif
   the pin hole at only 2.8x the diameter, so the bore's extra loss is **geometry, not calibration**.
   A global number would be wrong for every other hole on every other part.
 
-Reverted to **0**. Fix the bore in CAD instead: model it at **12.30** mm so it prints at ~11.30. Leave
-the pin hole - 3.75 mm is a good hole for a 4 mm roll pin.
+Reverted to **0**. Fix the bore in CAD instead - but the number is **~12.20**, not 12.30: v2 also flips
+`filament_shrink` (100.5% -> 99.5%), which scales every XY dimension **1.0% larger** (measured on the
+plate: 41.86 -> 42.28). On this bore that is +0.10 mm, so v2 at compensation 0 should print ~10.40,
+not the 10.30 measured on the v1 slice, and the CAD figure drops to ~12.20. Leave the pin hole - 3.75
+is a good hole for a 4 mm roll pin.
+
+(Watch this class of error: a measurement is only valid for the settings that produced it. These two
+readings came off a v1 print, and v2 moves the baseline.)
 
 Prime suspect for the bore's excess: `wall_loops: 8` in a 4.2 mm wall - (19.65 - 11.30) / 2 - where the
 perimeters facing the bore and those facing the outside collide and push material inward. Worth a
