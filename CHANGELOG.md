@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-20 - camera armed for the whole job (the nibs were us)
+
+Root cause of the repeated nibs on the Workbench handle: the FF5 print watchdog (cron, every
+5 min) sent `CAMERA_ON ... RESTART` + `CAMERA_OFF` **into the running print**. `CAMERA_ON` is
+not a query - it runs `RUN_SHELL_COMMAND CMD=zcamera ... RESTART`, a *blocking* shell command
+(Z-Mod timeout 60 s). Klipper waits for it, so motion stopped dead with the filament
+unretracted and the ooze welded a nib onto the wall. Every 5 minutes, for the whole job.
+
+Fixes:
+
+- `machine/AD5M-Pro-*-zmod.json` now **start** with `CAMERA_ON WIDTH=1280 HEIGHT=960 FPS=5` and
+  **end** with `CAMERA_OFF`. The arm happens before `START_PRINT`, so nothing is extruding and a
+  stall there costs nothing; the camera is then live for the whole job.
+- The watchers are now **read-only**: `ff5/watch.py snapshot()` and `nozzle/layer2_photo.py` just
+  fetch a frame over HTTP and never send gcode. Verified with stubs - no gcode in any printer
+  state, including unreachable.
+- Manual control moved to `ff5/watch.py --camera on|off|status`, which refuses to disarm while a
+  job is running.
+
+Rule: **never inject gcode into a running job from a watcher.** Arm before the print, fetch
+frames freely, disarm after.
+
 ## 2026-12-19 - ASA 0.25 v2 (verified changes only)
 
 `process/3DJake-ASA-0.25-largeparts-v2.json` + `reference/flat_process_025_asa_v2.json`.

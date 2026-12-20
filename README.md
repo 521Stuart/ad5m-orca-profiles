@@ -41,6 +41,17 @@ Two things to know when tuning these:
   `none`, `external` and `all`. `contour` is silently rejected and resolves back to
   `none`.
 
+## The machine presets arm the chamber camera
+
+All `machine/AD5M-Pro-*-zmod.json` start with `CAMERA_ON WIDTH=1280 HEIGHT=960 FPS=5` and end with
+`CAMERA_OFF`. The arm sits before `START_PRINT`, so nothing is extruding yet and the (blocking)
+`RUN_SHELL_COMMAND` behind `CAMERA_ON` cannot cost a layer; the camera is then live for the whole
+job and any watcher can grab a frame with a plain HTTP fetch.
+
+Never send `CAMERA_ON`/`CAMERA_OFF` from a watcher into a running job - that stalls the motion queue
+with the filament unretracted and welds an ooze nib onto the wall. Manual control lives in
+`ff5/watch.py --camera on|off|status`.
+
 ## The top-surface change (0.6)
 
 `top_surface_line_width: 0.62 -> 0.45`.
