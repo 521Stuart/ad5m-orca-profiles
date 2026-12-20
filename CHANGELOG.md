@@ -49,9 +49,15 @@ is a good hole for a 4 mm roll pin.
 (Watch this class of error: a measurement is only valid for the settings that produced it. These two
 readings came off a v1 print, and v2 moves the baseline.)
 
-Prime suspect for the bore's excess: `wall_loops: 8` in a 4.2 mm wall - (19.65 - 11.30) / 2 - where the
-perimeters facing the bore and those facing the outside collide and push material inward. Worth a
-coupon at 4 and 6 loops to confirm.
+**The wall-loop explanation is dead.** Slicing the bore in a 19.65 mm bar at `wall_loops` 4, 8 and 16
+puts the bore's innermost wall at the **same radius - 5.75 mm - in all three**, so the loop count does
+not set the bore's size and a thinner wall would not change it either. (At 8 loops in a 4.18 mm wall
+the two sets of perimeters just meet; Orca does not stack them, it lays 8 a side as asked.)
+
+So the 1.00 mm loss has **no supported explanation**. The slicer cuts the bore only 0.05 mm small; the
+other 0.95 mm is the printer, and 8.8 % is beyond every mechanism available - 0.5 % shrinkage,
+over-extrusion and wall geometry all fall short by an order of magnitude. Measure it, do not model
+around it blind.
 
 ## 2026-12-20 - filament_shrink was inverted; there is no percentage hole compensation
 

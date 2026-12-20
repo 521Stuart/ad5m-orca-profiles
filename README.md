@@ -294,8 +294,10 @@ were clean throughout, which is the geometry the cylinder actually uses.
   actually runs: the filament start gcode emits `SET_PRESSURE_ADVANCE ADVANCE=0.05` *after*
   `SET_NOZZLE_PA`, so there is no conflict - but a tower would settle which number is right.
 - **The 11.3 mm bore still prints 1.0 mm small**, and hole compensation cannot fix it without
-  loosening the pin hole (see above). Unproven suspect: `wall_loops 8` in a 4.2 mm wall. A coupon at
-  4 vs 6 loops on the same bore would confirm it - worth running before trusting the CAD workaround.
+  loosening the pin hole (see above). **No supported explanation** - the wall-loop theory was tested
+  and disproved (the bore's innermost wall lands at 5.75 mm radius at 4, 8 and 16 loops alike), and
+  8.8 % is an order of magnitude beyond shrinkage or over-extrusion. Model 12.25 mm and measure;
+  do not trust the extrapolation until a print confirms it.
 - **The camera is armed by the machine preset's start gcode**, so prints sliced with any *other*
   machine preset leave it off, and watchers then skip their visual checks rather than switch it on.
   A one-shot `ff5/watch.py --camera on` against an idle printer covers that.
