@@ -20,29 +20,56 @@ OrcaSlicer on the laptop, so both slice from identical bytes.
 | `machine/AD5M-Pro-<n>-zmod.json` | machine | **Importable** printer preset (Dan's) carrying the Z-Mod start block |
 | `process/allPHA-0.25-large-parts.json`, `filament/colorFabb-allPHA-large-parts.json` | process+filament | **Dan's large-parts variant** for big flat footprints |
 | `machine/AD5M-Pro-025-zmod.json`, `process/3DJake-ASA-0.25-largeparts.json`, `filament/3DJake-ASA-0.25.json` | machine+process+filament | **3DJake ASA on the 0.25 nozzle** - importable set, see below |
-| `filament/3DJake-ASA-0.25-v2.json` | filament | **ASA v2 filament** - `filament_shrink` corrected 100.5% -> 99.5% (it was scaling every part *down* 0.5%); import with the v2 process |
-| `process/3DJake-ASA-0.25-largeparts-v2.json` | process | **ASA 0.25 v2** - 0.15 mm layers, elephant-foot and hole compensation, arc fitting, scarf seams. Every change measured - see CHANGELOG |
+| `process/3DJake-ASA-0.25-largeparts-v2.json` | process | **ASA 0.25 v2** - 0.15 mm layers, elephant-foot compensation, scarf seams. `enable_arc_fitting` and `xy_hole_compensation` are deliberately left off - see below |
+| `filament/3DJake-ASA-0.25-v2.json` | filament | **ASA v2 filament** - `filament_shrink` corrected 100.5% -> 99.5% (it was scaling every part *down* 0.5%) |
 
-## ASA 0.25 v2 - what changed and why
+## ASA 0.25 v2 - what actually changed
 
-Import the v2 process alongside the existing machine and filament presets. Over v1:
+Import the v2 process **and** the v2 filament alongside the existing machine preset. Against v1:
 
-`layer_height 0.10 -> 0.15`, `initial_layer_print_height 0.15 -> 0.20`,
-`elefant_foot_compensation 0.05 -> 0.15`, `xy_hole_compensation 0 -> 0.5`,
-`seam_slope_type none -> external`. (`enable_arc_fitting` is **left off** - Orca recommends
-  disabling it on Klipper;
-  see the changelog.)
+| Key | v1 -> v2 | Why |
+|---|---|---|
+| `layer_height` | 0.10 -> 0.15 | measured: 499 -> 333 layers, 5h45m -> 3h58m |
+| `initial_layer_print_height` | 0.15 -> 0.20 | standard first layer; must be >= `layer_height` |
+| `elefant_foot_compensation` | 0.05 -> 0.15 | measured: it is a per-side **radius** offset |
+| `filament_shrink` | 100.5% -> 99.5% | it was scaling every part **down** 0.5% |
+| `seam_slope_type` | none -> external | scarf seams; enum probed by slicing |
 
-Two things to know when tuning these:
+### Two settings deliberately left alone
 
-- **Both compensations are per-side radius offsets, not diameters.** Setting
-  `xy_hole_compensation 0.05` grows a hole's *diameter* by 0.10 mm. Measured by
-  slicing the same bore at 0 / 0.05 / 0.10 and reading the inner-wall toolpath radius
-  (5.60 / 5.65 / 5.70 mm).
-- **The scarf enum is not what the wiki says.** The Orca wiki labels the options
-  *Contour* and *Contour and hole*; the values Orca actually accepts are
-  `none`, `external` and `all`. `contour` is silently rejected and resolves back to
-  `none`.
+**`enable_arc_fitting` stays 0.** On Klipper it is a regression, not a feature - Orca says so in the
+key's own tooltip. Klipper's `[gcode_arcs] resolution` is a segment **length** (1.0 mm here), so an arc
+comes back *coarser* than the chords it replaced:
+
+    slicer chords, arcs off (profile resolution 0.012)     0.012 mm
+    11.3 mm bore (r 5.65) at Klipper's 1.0 mm segments     0.022 mm    1.8x worse
+     4.0 mm hole (r 2.00) at Klipper's 1.0 mm segments     0.064 mm    5.3x worse
+
+**`xy_hole_compensation` stays 0.** Two measured holes disagree, and one global radius offset cannot
+satisfy both:
+
+    11.30 mm bore printed 10.30 mm    -0.50 a side  (8.8%)
+     4.00 mm hole printed  3.75 mm    -0.125 a side (6.2%)
+
+    compensation 0.125 -> pin hole right,   bore still 0.75 mm short
+    compensation 0.50  -> bore right,       pin hole 0.75 mm too loose
+
+The bore loses 4x more per side at only 2.8x the diameter, so its extra loss is **geometry**, not
+machine calibration - the suspect is wall-loop overload (8 loops in a 4.2 mm wall). Fix the bore in
+CAD instead: model it at **~12.20** for a v2 print (the shrink correction moves the whole baseline),
+and leave the pin hole - 3.75 mm is a good hole for a 4 mm roll pin.
+
+### Tuning notes
+
+- **Both compensations are per-side RADIUS offsets, not diameters.** `xy_hole_compensation 0.05`
+  grows a hole's *diameter* by 0.10 mm. Measured by slicing one bore at 0 / 0.05 / 0.10 and reading
+  the inner-wall toolpath radius (5.60 / 5.65 / 5.70 mm).
+- **The scarf enum is not what the wiki says.** The Orca wiki labels the options *Contour* and
+  *Contour and hole*; the values Orca actually accepts are `none`, `external` and `all`. `contour` is
+  silently rejected and resolves back to `none`.
+- **A measurement is only valid for the settings that produced it.** The bore and pin readings above
+  came off a v1 slice carrying `filament_shrink 100.5%`; v2 moves that scale by 1.0 %, which is
+  +0.10 mm on this bore.
 
 ## The machine presets arm the chamber camera
 
@@ -262,4 +289,13 @@ were clean throughout, which is the geometry the cylinder actually uses.
   not changed - changing it is a separate single-variable test.
 - **Ironing** (`ironing_type: top`) is not in the preset. It masks the top-surface
   tweak's effect, so it is kept out of the baseline and added only for display pieces.
-- **No pressure-advance tower has been run**, so every nozzle still uses 0.035.
+- **No pressure-advance tower has been run**, so the per-nozzle table in `printer/user.cfg` still
+  carries 0.035 everywhere. Note the ASA filament profile overrides it to **0.05**, and that is what
+  actually runs: the filament start gcode emits `SET_PRESSURE_ADVANCE ADVANCE=0.05` *after*
+  `SET_NOZZLE_PA`, so there is no conflict - but a tower would settle which number is right.
+- **The 11.3 mm bore still prints 1.0 mm small**, and hole compensation cannot fix it without
+  loosening the pin hole (see above). Unproven suspect: `wall_loops 8` in a 4.2 mm wall. A coupon at
+  4 vs 6 loops on the same bore would confirm it - worth running before trusting the CAD workaround.
+- **The camera is armed by the machine preset's start gcode**, so prints sliced with any *other*
+  machine preset leave it off, and watchers then skip their visual checks rather than switch it on.
+  A one-shot `ff5/watch.py --camera on` against an idle printer covers that.
