@@ -43,7 +43,7 @@ Two things to know when tuning these:
 
 ## The machine presets arm the chamber camera
 
-All `machine/AD5M-Pro-*-zmod.json` start with `CAMERA_ON WIDTH=1280 HEIGHT=960 FPS=5` and end with
+All `machine/AD5M-Pro-*-zmod.json` start with `CAMERA_ON WIDTH=1920 HEIGHT=1080 FPS=5` and end with
 `CAMERA_OFF`. The arm sits before `START_PRINT`, so nothing is extruding yet and the (blocking)
 `RUN_SHELL_COMMAND` behind `CAMERA_ON` cannot cost a layer; the camera is then live for the whole
 job and any watcher can grab a frame with a plain HTTP fetch.

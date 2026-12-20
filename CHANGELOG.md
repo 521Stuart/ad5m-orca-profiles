@@ -10,7 +10,7 @@ unretracted and the ooze welded a nib onto the wall. Every 5 minutes, for the wh
 
 Fixes:
 
-- `machine/AD5M-Pro-*-zmod.json` now **start** with `CAMERA_ON WIDTH=1280 HEIGHT=960 FPS=5` and
+- `machine/AD5M-Pro-*-zmod.json` now **start** with `CAMERA_ON WIDTH=1920 HEIGHT=1080 FPS=5` and
   **end** with `CAMERA_OFF`. The arm happens before `START_PRINT`, so nothing is extruding and a
   stall there costs nothing; the camera is then live for the whole job.
 - The watchers are now **read-only**: `ff5/watch.py snapshot()` and `nozzle/layer2_photo.py` just
