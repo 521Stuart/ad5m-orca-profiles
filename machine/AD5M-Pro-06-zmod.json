@@ -132,7 +132,7 @@
   "1"
  ],
  "default_print_profile": "0.30mm Standard @Flashforge AD5M Pro 0.6 Nozzle",
- "machine_start_gcode": "CAMERA_ON WIDTH=1920 HEIGHT=1080 FPS=5\n; arm the chamber camera for the whole job so watchers only ever fetch a frame\nSET_GCODE_VARIABLE MACRO=_START_PRINT VARIABLE=zforce_kamp VALUE=True\\nSTART_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] FORCE_KAMP=1\nSET_NOZZLE_PA NOZZLE=0.6\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG90\nM83\nG1 Z5 F6000\nG1 E-0.2 F800\nG1 X110 Y-110 F6000\nG1 Y-110 X55 Z0.25 F4800\nG1 X-55 E8 F2400\nG1 Y-109.6 F2400\nG1 X55 E5 F2400\nG1 Y-110 X55 Z0.45 F4800\nG1 X-55 E8 F2400\nG1 Y-109.6 F2400\nG1 X55 E5 F2400\nG92 E0",
+ "machine_start_gcode": "CAMERA_ON WIDTH=1920 HEIGHT=1080 FPS=5\n; arm the chamber camera for the whole job so watchers only ever fetch a frame\nSET_GCODE_VARIABLE MACRO=_START_PRINT VARIABLE=zforce_kamp VALUE=True\\nSTART_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single] FORCE_KAMP=1\nSET_NOZZLE_PA NOZZLE=0.6\nM190 S[bed_temperature_initial_layer_single]\nM109 S[nozzle_temperature_initial_layer]\nG90\nM83\nG1 Z5 F6000\nG1 E-0.2 F800\nG1 X110 Y-110 F6000\nG1 Y-110 X55 Z0.25 F4800\nG1 X-55 E8 F2400\nG1 Y-109.6 F2400\nG1 X55 E5 F2400\nG1 Y-110 X55 Z0.45 F4800\nG1 X-55 E8 F2400\nG1 E-1 F2400\nG92 E0",
  "machine_end_gcode": "END_PRINT\nCAMERA_OFF\n; disarm the chamber camera now the job is done",
  "layer_change_gcode": ";AFTER_LAYER_CHANGE\n;[layer_z]",
  "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]",

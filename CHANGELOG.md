@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-22 - the purge blob was our own start gcode, not KAMP
+
+The deposit that sits at the purge line's own Y, just after the line, is **not** KAMP's
+`LINE_PURGE` - that macro retracts and does its own break-string move, both correct. It is the
+tail of our start block: the purge line was followed by more extruding moves (`G1 Y0 E4` then
+`G1 Y110 E5` on 0.25), and the last one stopped **mid-extrusion**, leaving a deposit exactly there.
+An earlier commit ("remove the in-air prime blob") had not caught this.
+
+Deleting the trailing moves alone only relocates the blob to the purge line's own end, because
+that too ends mid-extrusion. So each block now ends with a 1 mm retract, matching the 1 mm retract
+the same block already does at its start:
+
+| nozzle | before | after |
+|---|---|---|
+| 0.25 | `X-110 E15` -> `Y0 E4` -> `X-109.6` -> `Y110 E5` -> `G92 E0` | `X-110 E15` -> `E-1` -> `G92 E0` |
+| 0.4 / 0.6 | last purge pass -> `Y-109.6` -> `X55 E5` -> `G92 E0` | last purge pass -> `E-1` -> `G92 E0` |
+
+Applied to `machine/` and `reference/` for all three nozzles. Verified by re-slicing
+(`15-purgefix.gcode.3mf`): the emitted start block keeps the purge line and ends
+`G1 X-110 E15 F2400 / G1 E-1 F2400 / G92 E0`.
+
+**Still open:** the blob is reported as occurring "nearer Z=10". The only Z lift in our start
+block is `G1 Z5` *before* the purge; nothing lifts to 10 after it. Confirm which readout that Z
+comes from before treating the retract as the whole fix.
+
 ## 2026-12-20 - arc fitting reverted to OFF: a regression, not an improvement
 
 ## 2026-12-20 - arc fitting reverted to OFF: a regression, not an improvement
